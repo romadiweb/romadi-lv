@@ -28,27 +28,17 @@ test.describe('ROMADI portfolio', () => {
     await expect(page.locator('[data-project-dialog][open]')).toContainText('Diana Hunt');
   });
 
-  test('shows the supplied LR Events screenshot and opens its overview', async ({ page }) => {
+  test('shows completed LaLu at its live domain and excludes LR Events', async ({ page }) => {
     await page.goto('/portfolio');
+    await expect(page.locator('[data-project-slug="lr-events"]')).toHaveCount(0);
     const card = page
       .locator('.project-card')
-      .filter({ has: page.locator('[data-project-slug="lr-events"]') });
-    await expect(card).toHaveClass(/project-card--compact/);
-    await expect(card.locator('.project-card__media img')).toHaveAttribute(
-      'src',
-      '/images/projects/lr-events-home.webp',
-    );
-    await expect(card.locator('.project-card__media img')).toBeVisible();
-    await expect(card.locator('.project-status-badge')).toContainText('Izstrādē');
-    await expect(page.locator('[data-portfolio-pagination]')).toHaveCount(0);
+      .filter({ has: page.locator('[data-project-slug="lalu"]') });
+    await expect(card.locator('.project-status-badge')).not.toContainText('Izstrādē');
     await card.locator('[data-open-project]').click();
-    const dialog = page.locator('[data-project-dialog][open]');
-    await expect(dialog).toContainText('LR Events');
-    await expect(dialog).toContainText('Izstrādē');
-    await expect(dialog.getByRole('link', { name: /Apmeklēt vietni/ })).toHaveAttribute(
-      'href',
-      'https://lrevents-lv.vercel.app/',
-    );
+    await expect(
+      page.locator('[data-project-dialog][open]').getByRole('link', { name: /Apmeklēt vietni/ }),
+    ).toHaveAttribute('href', 'https://lalu.lv');
   });
 
   test('keeps the four-three-four pattern and pages additional projects', async ({ page }) => {

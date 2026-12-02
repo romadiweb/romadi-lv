@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('shows five flat white partner logos with stable homepage content', async ({ page }) => {
+test('shows current flat white partner logos with stable homepage content', async ({ page }) => {
   await page.goto('/');
   const partners = page.locator('.home-partners__logo-item:not([aria-hidden])');
   await expect(partners).toHaveCount(5);
