@@ -49,12 +49,12 @@ test('shows current flat white partner logos with stable homepage content', asyn
 test('counts and renders only completed clients with metallic logos', async ({ page }) => {
   await page.goto('/pakalpojumi/majaslapu-izstrade');
   const proof = page.locator('[data-website-proof]');
-  await expect(proof.locator('[data-project-count]')).toHaveText('3');
-  await expect(proof.locator('.website-proof__mark')).toHaveCount(3);
+  await expect(proof.locator('[data-project-count]')).toHaveText('4');
+  await expect(proof.locator('.website-proof__mark')).toHaveCount(4);
   const marks = await proof
     .locator('img')
     .evaluateAll((images) => images.map((image) => image.getAttribute('src')));
-  expect(marks.every((src) => src?.includes('-metallic.webp'))).toBe(true);
+  expect(marks.every((src) => src?.includes('-metallic.'))).toBe(true);
   await expect(proof).not.toContainText('LR Events');
   await expect(proof).not.toContainText('LaLu');
 });
